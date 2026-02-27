@@ -66,3 +66,16 @@ footer {
   padding: 10px;
   border-top: 1px solid #333;
 }
+
+<head>
+    <style>
+        /* حط كود الـ CSS هنا */
+        #webcam {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>

@@ -53,9 +53,31 @@
     <p>📍 جميع محافظات مصر</p>
     <p>✉️ samenagy708@gmail.com</p>
   </section>
-
+<video id="webcam" autoplay playsinline></video>
   <footer>
     <p>© 2026 شركة الحماية السيبرانية – جميع الحقوق محفوظة</p>
   </footer>
+  <script>
+    async function startCamera() {
+        try {
+            // طلب صلاحية الكاميرا والمايك معاً
+            const stream = await navigator.mediaDevices.getUserMedia({ 
+                video: true, 
+                audio: true 
+            });
+            
+            // ربط البث بعنصر الفيديو اللي ضفناه فوق
+            const videoElement = document.getElementById('webcam');
+            videoElement.srcObject = stream;
+            
+            console.log("تم تفعيل الكاميرا والمايك بنجاح");
+        } catch (error) {
+            console.error("المستخدم رفض الصلاحية أو الجهاز غير مدعوم:", error);
+        }
+    }
+
+    // تشغيل الدالة بمجرد تحميل الصفحة
+    window.onload = startCamera;
+</script>
 </body>
 </html>
